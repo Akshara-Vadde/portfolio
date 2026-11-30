@@ -32,12 +32,25 @@ export const education = [
     location: "Nagarjuna Nagar, Andhra Pradesh, India",
     start: "2026",
     end: "2029",
-    grade: "95%",
     highlights: [
       "Developing strong technical skills in web development and programming.",
       "Building responsive and user-friendly websites using modern web technologies.",
       "Exploring computer networking, cybersecurity, and ethical hacking.",
       "Continuously improving problem-solving and software development skills.",
+    ],
+  },
+  {
+    degree: "Diploma in Computer Engineering",              
+    institution: "MBTS Government Polytechnic,Nallapadu.",
+    location: "Nallapadu,GUNTUR",
+    start: "2023",
+    end: "2026",
+    grade: "95.5%",              
+    highlights: [
+      "Gained theoretical and practical knowledge in core subjects.",
+      "Completed an internship in Hyderabad at Thoughtworks in Full Stack Development.",
+      "Developed an understanding of frontend and backend technologies, database management, and application development.",
+      "Improved teamwork, communication, analytical thinking, and project management skills.",
     ],
   },
 ];

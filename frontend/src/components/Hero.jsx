@@ -3,10 +3,9 @@ import { useEffect, useState } from "react";
 import { profile } from "../data/profile.js";
 
 const roles = [
-  "Frontend Developer",
-  "Web Developer",
-  "Networking Enthusiast",
-  "Cybersecurity Learner",
+  "Web Developer.",
+  "Networking Enthusiast.",
+  "Cybersecurity Learner.",
 ];
 
 export default function Hero() {
@@ -61,9 +60,9 @@ export default function Hero() {
         </p>
 
         <h1 className="hero-title">
-          Hi, I'm <span className="accent">{profile.name}</span>.
+          Hello, I'm <span className="accent">{profile.name}</span>.
           <br />
-          I create <span className="hero-gradient">digital experiences.</span>
+          <span className="hero-gradient">Developer with a security mindset.</span>
         </h1>
 
         <div className="hero-typing">

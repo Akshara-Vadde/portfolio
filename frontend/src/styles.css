@@ -183,6 +183,10 @@ button { font-family: inherit; cursor: pointer; }
   background-clip: text;
   color: transparent;
   animation: gradientMove 4s linear infinite;
+  font-size: 0.55em;      /* ~55% of the hero-title size */
+  display: inline-block;
+  line-height: 1.3;
+  margin-top: 8px;
 }
 
 .hero-typing {
@@ -1732,4 +1736,234 @@ button { font-family: inherit; cursor: pointer; }
     animation: none;
     transition: none;
   }
+}
+
+/* --- 1. Unified section rhythm --- */
+.section {
+  padding: 120px 24px;
+}
+.section-title {
+  margin-bottom: 3rem;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+}
+
+/* --- 2. Bento About grid --- */
+.about-bento {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(140px, auto);
+  gap: 20px;
+}
+.bento-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px;
+  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+  position: relative;
+  overflow: hidden;
+}
+.bento-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 32px rgba(99, 102, 241, 0.15);
+}
+.bento-photo   { grid-column: span 1; grid-row: span 2; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.bento-bio     { grid-column: span 3; grid-row: span 1; }
+.bento-skills  { grid-column: span 2; grid-row: span 1; }
+.bento-edu     { grid-column: span 1; grid-row: span 1; }
+.bento-highlight { grid-column: span 1; grid-row: span 1; display: flex; align-items: center; gap: 12px; }
+
+.bento-photo .about-photo {
+  width: 140px; height: 140px; margin-bottom: 16px;
+}
+.bento-photo h3 { margin: 0 0 4px; font-size: 1.15rem; }
+.bento-photo .profile-role { color: var(--text-muted); font-size: 0.9rem; margin: 0 0 8px; }
+.bento-photo .about-photo-caption { font-size: 0.85rem; color: var(--text-muted); margin: 0; }
+
+.bento-bio p { color: var(--text-muted); margin: 0 0 12px; font-size: 0.95rem; line-height: 1.65; }
+.bento-bio p:last-child { margin-bottom: 0; }
+
+.bento-skills h4,
+.bento-edu h4,
+.bento-highlight h4 {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin: 0 0 12px;
+  font-weight: 500;
+}
+.bento-skills .chip-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.bento-edu .edu-mini { font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; }
+.bento-edu .edu-mini strong { color: var(--text); display: block; margin-bottom: 4px; }
+.bento-highlight .hl-emoji { font-size: 1.8rem; }
+.bento-highlight .hl-text { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
+
+@media (max-width: 1024px) {
+  .about-bento { grid-template-columns: repeat(2, 1fr); }
+  .bento-photo { grid-row: span 1; }
+  .bento-bio, .bento-skills { grid-column: span 2; }
+  .bento-edu, .bento-highlight { grid-column: span 1; }
+}
+@media (max-width: 640px) {
+  .about-bento { grid-template-columns: 1fr; }
+  .bento-photo, .bento-bio, .bento-skills, .bento-edu, .bento-highlight {
+    grid-column: span 1; grid-row: span 1;
+  }
+}
+
+/* --- 3. Scroll progress bar --- */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  z-index: 100;
+  transition: width 80ms linear;
+  box-shadow: 0 0 8px var(--accent);
+}
+
+/* --- 4. Animated nav underline --- */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 12px; right: 12px;
+  bottom: 4px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 250ms ease;
+}
+.nav-link.active::after,
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* --- 5. Project card hover zoom + badge stagger --- */
+.card .thumb {
+  transition: transform 400ms ease;
+}
+.card:hover .thumb {
+  transform: scale(1.06);
+}
+.card {
+  overflow: hidden;
+}
+.badges .badge {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 250ms ease, transform 250ms ease;
+}
+.card:hover .badges .badge {
+  opacity: 1;
+  transform: translateY(0);
+}
+.card:hover .badges .badge:nth-child(1) { transition-delay: 0ms; }
+.card:hover .badges .badge:nth-child(2) { transition-delay: 50ms; }
+.card:hover .badges .badge:nth-child(3) { transition-delay: 100ms; }
+.card:hover .badges .badge:nth-child(4) { transition-delay: 150ms; }
+
+/* --- 6. Hero cursor glow (used by upgraded Hero.jsx) --- */
+.hero-cursor-glow {
+  position: absolute;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.25), transparent 70%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: opacity 400ms ease;
+  z-index: 0;
+  filter: blur(40px);
+}
+
+/* --- 7. Timeline pulse on scroll --- */
+.timeline-item.is-visible .timeline-dot {
+  animation: dotPulse 1.6s ease-out;
+}
+@keyframes dotPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.6); }
+  100% { box-shadow: 0 0 0 14px rgba(99, 102, 241, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress { transition: none; }
+  .hero-cursor-glow { display: none; }
+  .card:hover .thumb { transform: none; }
+  .badges .badge { opacity: 1; transform: none; transition: none; }
+  .nav-link::after { transition: none; }
+  .timeline-item.is-visible .timeline-dot { animation: none; }
+}
+
+/* Tighten About → Education gap only */
+#about {
+  padding-bottom: 60px;
+}
+#education {
+  padding-top: 60px;
+}
+
+#projects {
+  padding-top: 80px;      /* a bit less than the default 120px */
+  padding-bottom: 100px;
+}
+
+/* --- Smaller project cards --- */
+#projects .grid {
+  grid-template-columns: repeat(4, 1fr);   /* 4 per row instead of 3 */
+  gap: 18px;
+}
+
+.card .thumb {
+  aspect-ratio: 16 / 10;                    /* slightly shorter than 16:9 */
+}
+
+.card-body {
+  padding: 14px;                            /* was 18px */
+  gap: 8px;                                 /* was 10px */
+}
+
+.card-head h3 {
+  font-size: 0.95rem;                       /* was 1.05rem */
+}
+
+.card-desc {
+  font-size: 0.82rem;                       /* was 0.9rem */
+  -webkit-line-clamp: 2;
+}
+
+.badge {
+  font-size: 0.66rem;                       /* was 0.72rem */
+  padding: 2px 6px;
+}
+
+.stars {
+  font-size: 0.72rem;
+}
+
+.card-links {
+  font-size: 0.78rem;
+  gap: 12px;
+  padding-top: 6px;
+}
+
+/* Keep responsive behavior sensible at smaller widths */
+@media (max-width: 1024px) {
+  #projects .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  #projects .grid {
+    grid-template-columns: 1fr;
+  }
+}
+.section-title {
+  text-align: center;
 }
