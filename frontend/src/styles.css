@@ -1332,12 +1332,7 @@ button { font-family: inherit; cursor: pointer; }
 .card-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
 .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .card-head h3 { font-size: 1.05rem; margin: 0; }
-.stars {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  white-space: nowrap;
-}
+
 .card-desc {
   color: var(--text-muted);
   font-size: 0.9rem;
@@ -1966,4 +1961,516 @@ button { font-family: inherit; cursor: pointer; }
 }
 .section-title {
   text-align: center;
+}
+/* ============================================================
+   RESPONSIVE FIXES — mobile-first hardening
+   Append-only. Desktop layout unchanged.
+   ============================================================ */
+
+/* Prevent horizontal scroll from any stray overflow */
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+/* Hero title: smaller minimum so 320px phones don't overflow */
+.hero-title {
+  font-size: clamp(28px, 8vw, 76px);
+  letter-spacing: -1px;
+}
+
+/* Project grid: force single column on mobile (overrides repeat(4,1fr)) */
+@media (max-width: 640px) {
+  #projects .grid,
+  .grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px;
+  }
+
+  .controls {
+    grid-template-columns: 1fr !important;
+    gap: 10px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr !important;
+    gap: 28px;
+  }
+
+  /* Section padding: tighter on mobile */
+  .section {
+    padding: 56px 16px !important;
+  }
+
+  #about,
+  #education,
+  #projects {
+    padding-top: 40px !important;
+    padding-bottom: 40px !important;
+  }
+
+  /* Hero: reduce huge top padding */
+  .hero {
+    padding: 80px 18px 60px;
+    min-height: auto;
+  }
+
+  /* Hero CTA buttons stack full-width */
+  .hero-ctas {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .hero-action-btn,
+  .hero-resume-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Project controls: full-width inputs */
+  .controls input,
+  .controls select {
+    width: 100%;
+  }
+
+  /* Card detail rows: stack label + value */
+  .detail-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .detail-value,
+  .detail-badges {
+    text-align: left;
+    justify-content: flex-start;
+  }
+
+  /* Contact buttons stack */
+  .contact-links {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .contact-links .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Navbar: tighten padding */
+  .nav-inner {
+    padding: 12px 16px;
+  }
+
+  /* About photo: scale down on small phones */
+  .about-photo {
+    width: 130px !important;
+    height: 130px !important;
+  }
+
+  /* Timeline: tighter left padding */
+  .timeline {
+    padding-left: 24px;
+  }
+  .timeline-marker {
+    left: -23px;
+  }
+
+  /* Skill filters: wrap tighter */
+  .skill-filters {
+    gap: 8px;
+    margin: 24px 0 32px;
+  }
+  .skill-filter {
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+
+  /* Card body: slightly less padding */
+  .card-body {
+    padding: 12px;
+  }
+}
+
+/* Tablet range: 2-column grids where appropriate */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .grid,
+  #projects .grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  .controls {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  .about-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Extra-small phones: single column skills */
+@media (max-width: 380px) {
+  .skill-list {
+    grid-template-columns: 1fr !important;
+  }
+  .hero-title {
+    font-size: clamp(24px, 9vw, 40px);
+  }
+  .section {
+    padding: 44px 14px !important;
+  }
+}
+
+/* --- Compact project cards on mobile --- */
+@media (max-width: 640px) {
+  /* Shorter thumbnail so cards aren't half-screen */
+  .card .thumb {
+    aspect-ratio: 16 / 7 !important;
+  }
+
+  /* Hide the description on mobile — it's the noisiest element */
+  .card-desc {
+    display: none !important;
+  }
+
+  /* Tighter card body */
+  .card-body {
+    padding: 10px 12px !important;
+    gap: 6px !important;
+  }
+
+  /* Smaller title */
+  .card-head h3 {
+    font-size: 0.88rem !important;
+  }
+
+  /* Smaller star count */
+  .stars {
+    font-size: 0.66rem !important;
+  }
+
+  /* Limit badges to 2 visible, smaller */
+  .badges .badge {
+    font-size: 0.6rem !important;
+    padding: 2px 5px !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .badges .badge:nth-child(n+3) {
+    display: none;    /* hide 3rd badge onward */
+  }
+
+  /* Tighter gap between cards */
+  #projects .grid,
+  .grid {
+    gap: 12px !important;
+  }
+
+  /* Initial letter smaller on the thumbnail */
+  .thumb-initial {
+    font-size: 1.6rem !important;
+  }
+
+  /* Expanded detail: also compact */
+  .card.is-open .card-detail-inner {
+    padding: 8px 12px 12px !important;
+  }
+  .detail-desc {
+    font-size: 0.8rem !important;
+    margin-bottom: 10px !important;
+  }
+  .detail-row {
+    padding: 6px 0 !important;
+    font-size: 0.78rem !important;
+  }
+}
+@media (max-width: 640px) {
+  .card .thumb {
+    display: none !important;
+  }
+  .card-body {
+    padding: 12px !important;
+  }
+}
+.controls {
+  grid-template-columns: 3fr 1fr;
+}
+@media (max-width: 640px) {
+  .controls {
+    grid-template-columns: 1fr;
+  }
+}
+/* --- Compact project filters --- */
+.controls {
+  grid-template-columns: 2fr 1fr;   /* search wider, sort narrow */
+  gap: 10px;
+  margin-bottom: 24px;
+  max-width: 560px;                 /* don't stretch across full section */
+}
+
+.controls input,
+.controls select {
+  padding: 8px 12px;                /* was 12px 14px */
+  font-size: 0.85rem;               /* was 0.95rem */
+  border-radius: 8px;
+  height: 38px;                     /* consistent short height */
+}
+
+.controls input::placeholder {
+  font-size: 0.85rem;
+}
+
+@media (max-width: 640px) {
+  .controls {
+    grid-template-columns: 1fr;
+    max-width: 100%;
+    gap: 8px;
+  }
+  .controls input,
+  .controls select {
+    height: 36px;
+    font-size: 0.82rem;
+  }
+}
+/* Three filters in one line */
+.controls {
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 24px;
+  max-width: 720px;
+}
+
+.controls input,
+.controls select {
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  border-radius: 8px;
+  height: 38px;
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  .controls {
+    grid-template-columns: 1fr 1fr;  /* search full width on top row, two selects below */
+    max-width: 100%;
+    gap: 8px;
+  }
+  .controls .search {
+    grid-column: span 2;             /* search takes the full row */
+  }
+}
+
+@media (max-width: 380px) {
+  .controls {
+    grid-template-columns: 1fr;
+  }
+  .controls .search {
+    grid-column: span 1;
+  }
+}
+
+/* ============================================================
+   MOBILE CARD REDESIGN — horizontal, app-style
+   (overrides earlier compact rules on phones only)
+   ============================================================ */
+@media (max-width: 640px) {
+  /* Horizontal layout: thumbnail left, content right */
+  .card-toggle {
+    display: flex !important;
+    align-items: stretch !important;
+  }
+
+  .card .thumb {
+    width: 104px !important;
+    min-width: 104px !important;
+    aspect-ratio: auto !important;
+    min-height: 118px;
+  }
+
+  /* The bottom fade was for stacked layout — remove it here */
+  .card .thumb::before {
+    display: none !important;
+  }
+
+  .thumb-initial {
+    font-size: 1.7rem !important;
+  }
+
+  /* Hide the hover arrow — not useful on touch */
+  .card-arrow {
+    display: none !important;
+  }
+
+  .card-body {
+    flex: 1 !important;
+    padding: 10px 12px !important;
+    gap: 5px !important;
+    justify-content: center;
+  }
+
+  /* Title + language stack vertically — fits the narrow column */
+  .card-head {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 3px !important;
+  }
+
+  .card-head h3 {
+    font-size: 0.85rem !important;
+    line-height: 1.25;
+  }
+
+  /* Bring back a short description — cards felt empty without it */
+  .card-desc {
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    font-size: 0.72rem !important;
+    line-height: 1.4;
+    color: var(--text-muted);
+  }
+
+  /* Small language pill, visible under the title */
+  .lang-pill {
+    font-size: 0.56rem !important;
+    gap: 4px;
+  }
+  .lang-dot {
+    width: 5px !important;
+    height: 5px !important;
+  }
+
+  /* Topic badges are noise in the narrow column — hide them */
+  .badges {
+    display: none !important;
+  }
+
+  /* Tighter grid so more cards fit per screen */
+  #projects .grid,
+  .grid {
+    gap: 10px !important;
+  }
+
+  /* Expanded detail stays below the horizontal row — fine as-is */
+  .card.is-open .card-detail-inner {
+    padding: 8px 12px 12px !important;
+  }
+}
+/* ============================================================
+   MOBILE CARDS — vibrant pass
+   ============================================================ */
+@media (max-width: 640px) {
+  /* Card: subtle gradient surface + colored left edge */
+  .card {
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--accent) 8%, var(--surface)) 0%,
+      var(--surface) 55%
+    ) !important;
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border)) !important;
+    border-radius: 14px !important;
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.04) inset,
+      0 6px 18px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+  }
+
+  /* Colored gradient strip down the left edge */
+  .card::after {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(
+      to bottom,
+      var(--accent),
+      var(--accent-2)
+    );
+    z-index: 4;
+  }
+
+  /* Thumbnail: richer gradient + inner glow */
+  .card .thumb {
+    width: 108px !important;
+    min-width: 108px !important;
+    border-right: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border));
+  }
+  .card .thumb::after {
+    background-image:
+      radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px),
+      linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.12),
+        transparent 60%
+      ) !important;
+    background-size: 12px 12px, 100% 100% !important;
+    opacity: 0.6 !important;
+  }
+  .thumb-initial {
+    font-size: 2rem !important;
+    color: #ffffff !important;
+    text-shadow:
+      0 2px 10px rgba(0, 0, 0, 0.55),
+      0 0 20px rgba(255, 255, 255, 0.25) !important;
+  }
+
+  /* Title: brighter */
+  .card-head h3 {
+    font-size: 0.86rem !important;
+    color: var(--text) !important;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  /* Language pill: colored background instead of plain text */
+  .lang-pill {
+    padding: 2px 7px !important;
+    border-radius: 999px !important;
+    background: color-mix(in srgb, var(--accent) 16%, transparent) !important;
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent) !important;
+    font-size: 0.58rem !important;
+    font-weight: 600;
+  }
+  .lang-dot {
+    width: 6px !important;
+    height: 6px !important;
+    box-shadow: 0 0 6px currentColor;
+  }
+
+  /* Description: slightly lighter so it's readable */
+  .card-desc {
+    color: color-mix(in srgb, var(--text) 55%, var(--text-muted)) !important;
+    font-size: 0.72rem !important;
+  }
+
+  /* Expanded detail: match the vibrancy */
+  .card.is-open {
+    border-color: var(--accent) !important;
+    box-shadow:
+      0 0 0 1px var(--accent),
+      0 10px 28px color-mix(in srgb, var(--accent) 30%, transparent) !important;
+  }
+  .detail-row {
+    border-color: color-mix(in srgb, var(--accent) 18%, var(--border)) !important;
+  }
+
+  /* Grid spacing */
+  #projects .grid,
+  .grid {
+    gap: 12px !important;
+  }
+}
+/* Projects heading — tag tight above title, no paragraph */
+.projects-heading {
+  text-align: center;
+  margin-bottom: 32px;
+}
+.projects-heading .about-tag {
+  margin-bottom: 8px;   /* tighter gap between MY WORK and Featured Projects */
+}
+.projects-heading .section-title {
+  margin-bottom: 0;     /* no paragraph below, so no extra space */
+}
+
+@media (max-width: 640px) {
+  .projects-heading {
+    margin-bottom: 22px;
+  }
 }

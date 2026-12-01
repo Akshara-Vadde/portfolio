@@ -26,7 +26,7 @@ export default function ProjectCard({ project }) {
       <div className="card-body">
         <div className="card-head">
           <h3>{project.name}</h3>
-          <span className="stars">⭐ {project.stars}</span>
+          
         </div>
         <p className="card-desc">{project.description}</p>
         <div className="badges">

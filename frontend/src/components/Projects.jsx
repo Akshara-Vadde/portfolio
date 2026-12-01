@@ -7,26 +7,19 @@ import ProjectSkeleton from "./ProjectSkeleton.jsx";
 export default function Projects() {
   const { projects, loading, error } = useProjects();
   const [query, setQuery] = useState("");
-  const [language, setLanguage] = useState("All");
-  const [topic, setTopic] = useState("All");
-  const [sort, setSort] = useState("stars");
+  const [language, setLanguage] = useState("");
+  const [sort, setSort] = useState("updated");
   const debounced = useDebounce(query, 300);
 
   const languages = useMemo(() => {
     const set = new Set(projects.map((p) => p.language).filter(Boolean));
-    return ["All", ...set];
-  }, [projects]);
-
-  const topics = useMemo(() => {
-    const set = new Set(projects.flatMap((p) => p.topics));
-    return ["All", ...[...set].slice(0, 10)];
+    return [...set];
   }, [projects]);
 
   const visible = useMemo(() => {
     const q = debounced.trim().toLowerCase();
     let list = projects.filter((p) => {
-      if (language !== "All" && p.language !== language) return false;
-      if (topic !== "All" && !p.topics.includes(topic)) return false;
+      if (language && p.language !== language) return false;
       if (!q) return true;
       return (
         p.name.toLowerCase().includes(q) ||
@@ -34,22 +27,25 @@ export default function Projects() {
         p.topics.some((t) => t.toLowerCase().includes(q))
       );
     });
-    if (sort === "stars") list.sort((a, b) => b.stars - a.stars);
     if (sort === "updated")
       list.sort((a, b) => new Date(b.updated) - new Date(a.updated));
     if (sort === "name") list.sort((a, b) => a.name.localeCompare(b.name));
     return list;
-  }, [projects, debounced, language, topic, sort]);
+  }, [projects, debounced, language, sort]);
 
   const reset = () => {
     setQuery("");
-    setLanguage("All");
-    setTopic("All");
+    setLanguage("");
   };
 
   return (
     <section id="projects" className="section">
-      <h2 className="section-title">Projects</h2>
+      <div className="projects-heading">
+        <span className="about-tag">MY WORK</span>
+        <h2 className="section-title">
+          Featured <span>Projects</span>
+        </h2>
+      </div>
 
       <div className="controls">
         <input
@@ -59,17 +55,12 @@ export default function Projects() {
           onChange={(e) => setQuery(e.target.value)}
         />
         <select value={language} onChange={(e) => setLanguage(e.target.value)}>
+          <option value="">All languages</option>
           {languages.map((l) => (
             <option key={l} value={l}>{l}</option>
           ))}
         </select>
-        <select value={topic} onChange={(e) => setTopic(e.target.value)}>
-          {topics.map((t) => (
-            <option key={t} value={t}>{t}</option>
-          ))}
-        </select>
         <select value={sort} onChange={(e) => setSort(e.target.value)}>
-          <option value="stars">Stars ↓</option>
           <option value="updated">Recently updated</option>
           <option value="name">Name A–Z</option>
         </select>
