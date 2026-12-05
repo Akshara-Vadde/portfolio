@@ -44,7 +44,7 @@ export const education = [
     location: "Nallapadu,GUNTUR",
     start: "2023",
     end: "2026",
-    grade: "95.5%",              
+    grade: "97%",              
     highlights: [
       "Gained theoretical and practical knowledge in core subjects.",
       "Completed an internship in Hyderabad at Thoughtworks in Full Stack Development.",
