@@ -14,7 +14,7 @@ function cspPlugin() {
         "font-src https://fonts.gstatic.com",
         "img-src 'self' data: https://avatars.githubusercontent.com",
         // Update this URL when you deploy your backend
-        "connect-src 'self' http://127.0.0.1:8000 http://localhost:8000",
+        "connect-src 'self' http://127.0.0.1:8000 http://localhost:8000 https://portfolio-a5bt.onrender.com",
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'",
