@@ -110,8 +110,6 @@ export default function Hero() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <span>Download Résumé</span>
-            <span>↓</span>
           </a>
 
         </div>

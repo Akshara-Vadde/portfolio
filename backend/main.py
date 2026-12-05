@@ -102,7 +102,7 @@ async def get_projects():
         topics = repo.get("topics") or []
         language = repo.get("language")
         is_react = (
-            language in ("JavaScript", "TypeScript", "HTML", "CSS")
+            language in ("JavaScript", "TypeScript", "HTML")
             or "react" in topics
         )
         if not is_react or repo.get("fork"):

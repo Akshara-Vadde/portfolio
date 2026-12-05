@@ -4,13 +4,12 @@
 export const profile = {
   name: "AKSHARA VADDE",
   avatar: "/profile.jpg",
-  role: "Frontend Developer | Cybersecurity Enthusiast",
+  role: "Web Developer | Cybersecurity Enthusiast",
   tagline: "Building responsive, user-friendly web experiences with clean code and modern technologies.",
   location: "Guntur, Andhra Pradesh, India",
   email: "akshara1.vadde@gmail.com",
   github: "https://github.com/Akshara-Vadde/",
   linkedin: "https://www.linkedin.com/in/akshara-vadde-96b37a375",
-  resume: "/resume.pdf",
 };
 
 export const about = {
