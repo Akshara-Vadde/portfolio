@@ -1,5 +1,6 @@
-import { useState } from "react";
+
 import { useTheme } from "../context/ThemeContext.jsx";
+import { useEffect, useRef, useState } from "react";
 import useActiveSection from "../hooks/useActiveSection.js";
 
 const LINKS = [
@@ -14,6 +15,29 @@ export default function Navbar() {
   const { theme, toggle } = useTheme();
   const active = useActiveSection(LINKS.map((l) => l.id));
   const [open, setOpen] = useState(false);
+  const navRef = useRef(null);
+
+useEffect(() => {
+  if (!open) return;
+
+  const handleClickOutside = (e) => {
+    if (navRef.current && !navRef.current.contains(e.target)) {
+      setOpen(false);
+    }
+  };
+
+  const handleEscape = (e) => {
+    if (e.key === "Escape") setOpen(false);
+  };
+
+  document.addEventListener("mousedown", handleClickOutside);
+  document.addEventListener("keydown", handleEscape);
+
+  return () => {
+    document.removeEventListener("mousedown", handleClickOutside);
+    document.removeEventListener("keydown", handleEscape);
+  };
+}, [open]);
 
   const scrollTo = (id) => {
     setOpen(false);
@@ -21,7 +45,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="navbar">
+    <header className="navbar" ref={navRef}>
       <div className="nav-inner">
         <button className="logo" onClick={() => scrollTo("hero")}>
           <span className="logo-mark">{"</>"}</span>
