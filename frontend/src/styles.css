@@ -2480,3 +2480,18 @@ html, body {
     display: none;
   }
 }
+/* Mobile only: logo left, actions far right */
+@media (max-width: 640px) {
+  .nav-inner {
+    justify-content: space-between;
+    position: relative;
+  }
+  .nav-links {
+    margin: 0;
+  }
+  .nav-actions {
+    margin-left: auto;
+    display: flex;
+    gap: 8px;
+  }
+}
