@@ -2495,3 +2495,19 @@ html, body {
     gap: 8px;
   }
 }
+/* Contact buttons: kill ALL focus styling after click */
+.contact-links .btn,
+.contact-links .btn:focus,
+.contact-links .btn:focus-visible,
+.contact-links .btn:active {
+  outline: none !important;
+  outline-offset: 0 !important;
+  box-shadow: none !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Preserve keyboard accessibility with a custom ring */
+.contact-links .btn:focus-visible {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 2px !important;
+}
