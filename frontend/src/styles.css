@@ -2474,3 +2474,9 @@ html, body {
     margin-bottom: 22px;
   }
 }
+/* Hide scroll indicator on small phones where it overlaps the tech line */
+@media (max-width: 600px) {
+  .hero-scroll {
+    display: none;
+  }
+}
